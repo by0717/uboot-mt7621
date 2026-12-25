@@ -76,7 +76,7 @@ on:
 jobs:
   build:
     name: Build MT7621 u-boot
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     strategy:
        fail-fast: False
 
@@ -89,15 +89,10 @@ jobs:
       - name: Install essential packages
         run: |
           sudo apt-get update
-          sudo apt-get install swig
-          echo 'switch to python2 as default'
-          sudo rm /usr/bin/python
-          wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz
-          tar -xJf Python-2.7.18.tar.xz
-          cd Python-2.7.18
-          ./configure && sudo make && sudo make install
-          sudo ln -sf /usr/local/bin/python2.7 /usr/bin/python
+          sudo apt-get install -y swig python2 python-is-python2
+          sudo ln -sf /usr/bin/python2 /usr/bin/python
           python --version
+
 
       - name: Download OpenWrt toolchain
         run: |
