@@ -89,8 +89,8 @@ jobs:
       - name: Install essential packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y swig python2 python-is-python2
-          sudo ln -sf /usr/bin/python2 /usr/bin/python
+          sudo apt-get install -y swig python2.7
+          sudo ln -sf /usr/bin/python2.7 /usr/bin/python
           python --version
 
 
