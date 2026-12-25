@@ -97,6 +97,7 @@ jobs:
           cd Python-2.7.18
           ./configure && sudo make && sudo make install
           sudo ln -sf /usr/local/bin/python2.7 /usr/bin/python
+          python --version
 
       - name: Download OpenWrt toolchain
         run: |
